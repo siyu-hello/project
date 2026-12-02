@@ -1,0 +1,14 @@
+<view class="login-page">
+  <view class="brand"><view class="brand-mark"><view class="leaf left"></view><view class="leaf right"></view><view class="stem"></view></view><text>青禾志愿</text></view>
+  <view class="login-intro"><view class="eyebrow">SMALL ACTS. BIG DIFFERENCE.</view><view class="login-title"><view>让热爱，</view><view>在行动中生长。</view></view><view class="muted mt-sm">与你一起，为校园添一分温暖。</view></view>
+  <view class="card login-card">
+    <view class="between mb"><text class="section-title">欢迎回来</text><text class="tag">本地演示</text></view>
+    <view class="roles"><view wx:for="{{roles}}" wx:key="username" data-index="{{index}}" bindtap="select" class="role {{selected===index?'active':''}}">{{item.name}}</view></view>
+    <view class="small muted mb">{{roles[selected].desc}}</view>
+    <view class="field"><text class="field-label">登录账号</text><input class="input" value="{{username}}" data-field="username" bindinput="input" placeholder="请输入账号" maxlength="50"/></view>
+    <view class="field"><text class="field-label">登录密码</text><input class="input" password value="{{password}}" data-field="password" bindinput="input" placeholder="请输入密码" maxlength="100"/></view>
+    <button class="btn" bindtap="login" loading="{{busy}}" disabled="{{busy}}">开启青禾之旅　→</button>
+    <view class="login-note">选择角色即可填入演示账号，所有数据保存在本地服务。</view>
+  </view>
+  <view class="login-footer"><view>每一份微小的善意，都有被看见的意义。</view><text class="tiny">QINGHE VOLUNTEER · CAMPUS COMMUNITY</text></view>
+</view>

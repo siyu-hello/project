@@ -1,0 +1,9 @@
+server/data/
+server/uploads/
+backups/
+node_modules/
+.env
+project.private.config.json
+*.log
+*.pid
+.cache/
