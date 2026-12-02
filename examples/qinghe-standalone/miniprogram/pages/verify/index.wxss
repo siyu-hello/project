@@ -1,0 +1,1 @@
+.verify-card{text-align:center;padding:35rpx}.verify-icon{width:93rpx;height:93rpx;background:#e6eedb;color:#789b58;border-radius:30rpx;margin:0 auto 20rpx;display:flex;align-items:center;justify-content:center;font-size:50rpx}.verify-input{text-align:center;font-size:31rpx;letter-spacing:4rpx;height:95rpx;font-family:monospace}

@@ -1,0 +1,14 @@
+{
+  "name": "qinghe-volunteer-miniprogram",
+  "version": "1.0.0",
+  "private": true,
+  "description": "青禾志愿 · 原生微信小程序与本地 Node.js 服务",
+  "engines": { "node": ">=22.13.0" },
+  "scripts": {
+    "start": "node server/index.js",
+    "export:db": "node scripts/export-database.js",
+    "test": "node --test tests/*.test.js",
+    "check": "node scripts/check.js",
+    "check:compile": "node scripts/compile.js"
+  }
+}

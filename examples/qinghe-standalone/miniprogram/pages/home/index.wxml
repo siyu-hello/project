@@ -1,0 +1,23 @@
+<view class="page tab-page">
+  <view class="between home-top"><view><view class="eyebrow">QINGHE VOLUNTEER</view><view class="greeting">你好，{{user.name || '青禾伙伴'}} <text class="greeting-dot">✦</text></view></view><view class="date-badge">{{dateLabel}}</view></view>
+  <view class="hero">
+    <view class="hero-content"><view class="hero-label"><view class="hero-dot"></view>让每一份善意发芽</view><view class="hero-title"><view>微光汇聚</view><view>让美好发生。</view></view><view class="hero-sub">用一点时间，给世界一点温暖</view><view class="hero-bottom"><text>BE THE CHANGE</text><text class="hero-arrow">↗</text></view></view>
+    <view class="hero-art"><view class="orbit orbit-one"></view><view class="orbit orbit-two"></view><view class="sun"></view><view class="plant"><view class="plant-stem"></view><view class="plant-leaf leaf-a"></view><view class="plant-leaf leaf-b"></view><view class="plant-leaf leaf-c"></view><view class="plant-leaf leaf-d"></view></view><view class="hill hill-back"></view><view class="hill hill-front"></view><view class="spark spark-a">✧</view><view class="spark spark-b">+</view><view class="art-caption">GROW TOGETHER</view></view>
+  </view>
+  <view class="impact-strip"><view class="impact-icon">✳</view><view class="grow"><text class="bold">小小行动，大大能量</text><view class="tiny muted">{{stats.activities || 0}} 场活动，等一个愿意行动的你</view></view><text class="impact-arrow">↗</text></view>
+  <view class="quick-grid" wx:if="{{user.role==='student'}}"><view class="quick" bindtap="records"><view class="quick-icon">✓</view><view><view class="bold">我的活动</view><view class="tiny muted">签到 · 查看进度</view></view><text class="quick-arrow">↗</text></view><view class="quick warm" bindtap="shop"><view class="quick-icon">♧</view><view><view class="bold">善意有礼</view><view class="tiny muted">{{user.points}} 积分可用</view></view><text class="quick-arrow">↗</text></view></view>
+  <view wx:elif="{{user}}" class="work-entry between" bindtap="workbench"><view><view class="bold">{{roleName}}工作台</view><view class="small muted">{{user.role==='publisher'?'发起活动，连接更多善意':user.role==='admin'?'审核活动 · 管理商城 · 用户与报表':'礼品核销 · 查看已授权礼品'}}</view></view><view class="entry-circle">↗</view></view>
+  <view class="between mt"><view><view class="eyebrow">FIND YOUR NEXT GOOD THING</view><view class="section-title mt-sm">发现志愿活动</view></view><text class="tiny muted">共 {{filtered.length}} 场</text></view>
+  <view class="search-box"><text class="search-symbol">⌕</text><input value="{{query}}" placeholder="寻找你感兴趣的活动" bindinput="search" confirm-type="search"/></view>
+  <scroll-view scroll-x class="filter" enhanced show-scrollbar="{{false}}"><view wx:for="{{categories}}" wx:key="*this" class="pill {{category===item?'active':''}}" data-value="{{item}}" bindtap="category">{{item}}</view></scroll-view>
+  <view wx:if="{{error}}" class="error-box">{{error}}<button class="btn btn-sm" bindtap="load">重新连接</button></view>
+  <view wx:elif="{{loading}}" class="loader">正在寻找美好的相遇…</view>
+  <block wx:else>
+    <view wx:for="{{filtered}}" wx:key="id" class="activity-card" data-id="{{item.id}}" bindtap="detail">
+      <view class="activity-cover cover-{{index%4}}"><view class="cover-ring"></view><view class="cover-shape"></view><view class="cover-spark">✧</view><view class="cover-caption">{{item.category}}</view><view class="cover-number">0{{index+1}}</view></view>
+      <view class="activity-body"><view class="between"><text class="tag {{item.tone}}"><text class="status-dot" wx:if="{{item.phase==='报名中'}}"></text>{{item.phase}}</text><text class="tiny muted" wx:if="{{item.registered}}">✓ {{item.registrationName}}</text></view><view class="activity-title">{{item.title}}</view><view class="activity-meta">◷　{{item.dateText}}<text class="meta-sep">|</text>{{item.reward_type==='hours'?'志愿服务':'积分活动'}}</view><view class="activity-meta">⌖　{{item.location}}</view><view class="activity-bottom"><view><text class="reward-number">{{item.rewardNumber}}</text><text class="tiny muted"> {{item.rewardUnit}}{{item.reward_type==='hours'?'志愿时长':''}}</text></view><view class="enroll-info"><view><text class="bold">{{item.enrolled}}</text><text class="muted"> / {{item.capacity}} 人</text></view><view class="progress"><view style="width:{{item.progress}}%"></view></view></view><view class="card-arrow">↗</view></view></view>
+    </view>
+    <view wx:if="{{!filtered.length}}" class="empty"><view class="empty-mark">✳</view><view>暂时没有相关活动</view><text class="small">换个分类，发现另一种可能</text></view>
+    <view class="endnote" wx:else>— 每一次参与，都在让美好生长 —</view>
+  </block>
+</view>

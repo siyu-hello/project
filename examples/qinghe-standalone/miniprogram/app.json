@@ -1,0 +1,37 @@
+{
+  "pages": [
+    "pages/home/index",
+    "pages/shop/index",
+    "pages/records/index",
+    "pages/me/index",
+    "pages/login/index",
+    "pages/activity/index",
+    "pages/publish/index",
+    "pages/workbench/index",
+    "pages/verify/index",
+    "pages/roster/index",
+    "pages/user/index"
+  ],
+  "window": {
+    "navigationBarTitleText": "青禾志愿",
+    "navigationBarBackgroundColor": "#f6f8f4",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#f6f8f4",
+    "backgroundTextStyle": "dark"
+  },
+  "tabBar": {
+    "custom": true,
+    "color": "#8b968e",
+    "selectedColor": "#245c46",
+    "backgroundColor": "#ffffff",
+    "list": [
+      { "pagePath": "pages/home/index", "text": "发现" },
+      { "pagePath": "pages/shop/index", "text": "好物" },
+      { "pagePath": "pages/records/index", "text": "足迹" },
+      { "pagePath": "pages/me/index", "text": "我的" }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}
