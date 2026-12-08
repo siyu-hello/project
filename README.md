@@ -10,14 +10,35 @@
 
 | 成员 | 具体工作内容 |
 |---|---|
-| 王晨曦 | 梳理活动发布与审核需求，编写对应故事及验收条件；设计活动与审核记录字段；实现发布、编辑接口和后台审核页面，完善小程序活动列表；编写活动校验与可见性测试；整理需求文档、决策记录并参与实验 X 的操作记录 |
-| 徐斯雨 | 梳理报名冲突、名额与取消规则，参与架构及事务方案设计；实现报名接口、取消后的名额释放和后台报名信息展示，完善小程序报名记录页；执行末位名额并发测试与跨端联调；整理迁移和启动步骤，参与实验 Y 的操作记录 |
-| 林川晴 | 明确签到签退、志愿时长与禁报规则，设计签到记录和处罚计算流程；实现动态码校验、时长结算及后台码展示，完善小程序扫码与账本页面；编写窗口边界、重复入账和禁报测试；维护项目上下文，汇总实验指标并计算规划收益 |
-| 李玲语 | 梳理账号权限、礼品兑换与核销流程，设计订单状态及库存约束；实现兑换与过期返还逻辑、后台礼品和核销页面，完善小程序登录及订单展示；组织权限、兑换幂等和全流程回归；整理复盘报告、演示数据与录屏，完成对照实验 |
+| 2601020028 王晨曦 | 梳理活动发布与审核需求，编写对应故事及验收条件；设计活动与审核记录字段；实现发布、编辑接口和后台审核页面，完善小程序活动列表；编写活动校验与可见性测试；整理需求文档、决策记录并参与实验 X 的操作记录 |
+| 2601020023 徐斯雨 | 梳理报名冲突、名额与取消规则，参与架构及事务方案设计；实现报名接口、取消后的名额释放和后台报名信息展示，完善小程序报名记录页；执行末位名额并发测试与跨端联调；整理迁移和启动步骤，参与实验 Y 的操作记录 |
+| 2601027154 林川晴 | 明确签到签退、志愿时长与禁报规则，设计签到记录和处罚计算流程；实现动态码校验、时长结算及后台码展示，完善小程序扫码与账本页面；编写窗口边界、重复入账和禁报测试；维护项目上下文，汇总实验指标并计算规划收益 |
+| 2601027153 李玲语 | 梳理账号权限、礼品兑换与核销流程，设计订单状态及库存约束；实现兑换与过期返还逻辑、后台礼品和核销页面，完善小程序登录及订单展示；组织权限、兑换幂等和全流程回归；整理复盘报告、演示数据与录屏，完成对照实验 |
 
 ### AI 使用声明
 
 本项目开发使用 Codex 和 DeepSeek Harness 辅助需求分析、方案讨论、代码实现、问题排查及文档整理。小组负责确定业务需求、评审架构与实现方案、检查代码并完成测试验收，对最终交付结果负责。
+
+## 与 BMAD 智能体的交互过程
+
+项目通过 Codex 和 DeepSeek Harness 开展人机协作，BMAD 提供需求、架构、故事拆分和实施评审的工作流。交互以“提出业务场景 → 智能体追问和给出方案 → 小组明确规则并评审 → 更新产物 → 进入下一阶段”为主线。下表依据仓库产物梳理各阶段的输入、讨论重点与输出；工作流名称与项目内 `_bmad/bmm/module-help.csv` 保持一致。
+
+| 阶段与工作流 | 小组提供的输入与反馈 | 智能体协作内容 | 项目产物 |
+|---|---|---|---|
+| 问题分析：`bmad-product-brief` | 提出校园活动管理、签到统计及积分兑换场景，明确学生、发布者、管理员和核销员的需要 | 梳理问题、用户、成功度量和范围边界 | `_bmad-output/planning-artifacts/product-brief.md` |
+| 需求细化：`bmad-prd` | 明确报名资格、时间冲突、签到窗口、积分与时长分立及订单有效期等规则 | 将场景转为 FR 编号需求、NFR 和可检查的验收条件，并开展需求质量评审 | `PRD.md`、`review-prd-quality.md`，位于 planning-artifacts |
+| 方案讨论：`bmad-architecture` | 围绕余额来源、名额并发、兑换事务、动态码和权限边界比较备选方案 | 给出架构取舍及理由，将跨模块一致性要求记入 AD-1～AD-6 | `_bmad-output/planning-artifacts/architecture.md` |
+| 任务拆分：`bmad-create-epics-and-stories` | 检查故事是否覆盖正常流程、失败分支与边界，补充分工和验收口径 | 将需求与架构拆分为可独立实施、可验收的故事 | `_bmad-output/planning-artifacts/epics+stories.md` |
+| 规则整理：`bmad-project-context` | 汇总不能随意推断的项目约定，如禁报公式、账本来源、时间基准和幂等键 | 整理供后续实现参考的上下文，检查规则与代码的对应关系 | 根目录 `project-context.md` |
+| 迭代组织：`bmad-sprint-planning` | 根据依赖关系检查任务准备情况，并在实施中更新故事状态 | 整理迭代跟踪信息，区分未开始、开发中、待评审和完成状态 | `_bmad-output/implementation-artifacts/sprint-status.yaml` |
+| 实施与联调：`bmad-build` | 提供 PRD、架构、项目上下文和目标故事；针对实现反馈修正范围与行为 | 澄清任务、制定实施步骤、编写 API 与两端代码，并补充测试和实施记录 | `apps/`、`tests/`；implementation-artifacts 中的身份模块规格与上下文 |
+| 代码检查：`bmad-code-review` | 对照验收条件检查越权、名额超卖、重复入账、核销与过期竞争等风险 | 检查实现是否符合规则，提出问题并协助修复，关联相应测试入口 | 修订后的代码与测试；根目录 `decision-log.md` 汇总决策与实现对应关系 |
+
+### 从规则讨论到实现验证
+
+交互的重点是将业务约束落实为可核查的实现。例如，余额方案对照 AD-1、FR-22 与 NFR-3，确定由流水汇总得到余额，代码对应 `apps/api/src/ledger.mjs`；报名方案对照 AD-5 与 FR-12，使用数据库条件更新控制最后名额，代码对应 `registrations.mjs`；兑换方案对照 AD-3 与 FR-25、FR-26，将扣分、库存、订单及过期返还纳入事务，代码对应 `gifts.mjs`。
+
+每轮讨论后按“需求或规则 → 代码改动 → 验收入口”检查是否闭合。具体取舍见 [decision-log.md](decision-log.md)，项目度量与规划深度对照分析见 [retrospective.md](retrospective.md)。交付复盘以现有产物为依据，不将测试入口等同于测试通过记录。
 
 ## 技术栈
 
@@ -27,15 +48,133 @@
 - 后台：Vue 3 + Vite 7 + Element Plus
 - 学生端：微信原生小程序（`apps/miniprogram`，无需构建）
 
-## 目录
+## 最终项目文件结构
 
+以下结构以 GitHub `main` 分支提交 `6daf74b` 为核对基准，展示主要源码、BMAD 产物、对照实验及录屏文件；同类页面和框架内部文件按目录归并。依赖目录、Git 内部文件、本机日志和私有配置不在结构树中展开。
+
+```text
+project/
+├── README.md                         # 项目说明、协作过程、结构与启动步骤
+├── decision-log.md                   # 15 条决策、依据与实现验证
+├── retrospective.md                  # 项目度量、实验 A 与收益测算
+├── project-context.md                # 技术约定与关键实现规则
+├── package.json                      # 工作区及构建、测试、迁移命令
+├── package-lock.json                 # 锁定依赖版本
+├── .env.example                      # 环境配置模板
+├── .gitignore
+├── .dockerignore
+├── compose.yaml                      # MySQL、API、后台容器编排
+├── 开始.cmd                          # 本机操作入口
+├── 发布者和超级管理员.mp4             # 后台角色操作录屏
+├── 小程序端-学生核销员.mp4            # 学生与核销员操作录屏
+├── 对照1.5.mp4                       # 对照实验录屏
+├── examples/
+│   └── qinghe-standalone/            # 对照实验项目
+│       ├── README.md
+│       ├── package.json
+│       ├── project.config.json
+│       ├── docs/                    # 演示脚本与界面预览
+│       ├── miniprogram/
+│       │   ├── pages/               # 活动、发布、名单、商城、核销等页面
+│       │   ├── custom-tab-bar/
+│       │   ├── utils/
+│       │   ├── config.js
+│       │   ├── app.js
+│       │   ├── app.json
+│       │   ├── app.wxss
+│       │   └── sitemap.json
+│       ├── server/                  # database.js、export.js、index.js、service.js
+│       ├── scripts/                 # 检查、编译、预览、数据库导出及服务管理
+│       ├── tests/                   # 配置、HTTP、页面与业务测试
+│       ├── start.bat
+│       ├── start-lan.bat
+│       ├── start-service.bat
+│       └── stop-service.bat
+├── .agents/
+│   └── skills/                       # 项目安装的 BMAD 智能体与工作流定义
+├── _bmad/                            # BMAD 配置、清单及辅助脚本
+│   ├── _config/
+│   ├── bmm/
+│   ├── core/
+│   ├── custom/
+│   └── scripts/
+├── _bmad-output/
+│   ├── planning-artifacts/
+│   │   ├── product-brief.md
+│   │   ├── PRD.md
+│   │   ├── review-prd-quality.md
+│   │   ├── architecture.md
+│   │   └── epics+stories.md
+│   └── implementation-artifacts/
+│       ├── sprint-status.yaml
+│       ├── epic-1-context.md
+│       └── spec-epic-1-identity-access.md
+├── apps/
+│   ├── api/
+│   │   ├── src/
+│   │   │   ├── main.mjs              # 服务启动
+│   │   │   ├── app.mjs               # 应用与接口组织
+│   │   │   ├── identity.mjs          # 身份与账号
+│   │   │   ├── security.mjs          # 密码、会话与授权
+│   │   │   ├── wechat.mjs            # 微信身份适配
+│   │   │   ├── roster.mjs            # 名单导入
+│   │   │   ├── activities.mjs        # 活动、审核及动态码
+│   │   │   ├── registrations.mjs     # 报名与名额
+│   │   │   ├── attendance.mjs        # 签到签退与入账
+│   │   │   ├── ledger.mjs            # 双账户流水查询
+│   │   │   ├── gifts.mjs             # 兑换、核销与过期返还
+│   │   │   ├── bans.mjs              # 禁报规则
+│   │   │   ├── scheduling.mjs        # 定时结算
+│   │   │   ├── uploads.mjs           # 图片上传
+│   │   │   ├── store.mjs             # 数据库访问与事务
+│   │   │   └── domain.mjs            # 共享领域工具
+│   │   ├── prisma/
+│   │   │   ├── migrations/          # 001_identity.sql、002_activities.sql
+│   │   │   ├── migrate.mjs
+│   │   │   ├── seed.mjs
+│   │   │   └── contract.prisma       # 同目录含生成的 JSON 与类型文件
+│   │   ├── prisma.config.ts
+│   │   ├── package.json
+│   │   └── Dockerfile
+│   ├── admin/
+│   │   ├── src/                     # App.vue、main.js、api.js
+│   │   ├── index.html
+│   │   ├── vite.config.js
+│   │   ├── nginx.conf
+│   │   ├── package.json
+│   │   └── Dockerfile
+│   └── miniprogram/
+│       ├── pages/
+│       │   ├── login/               # 登录
+│       │   ├── catalog/             # 活动列表
+│       │   ├── activity/            # 活动详情、报名与扫码
+│       │   ├── registrations/       # 我的报名
+│       │   ├── gifts/               # 文创商城
+│       │   ├── orders/              # 兑换订单
+│       │   ├── redeem/              # 核销
+│       │   ├── ledger/              # 积分与时长明细
+│       │   └── mine/                # 个人中心
+│       ├── utils/                   # API、扫码、格式化与兑换码工具
+│       ├── styles/
+│       ├── vendor/                  # 二维码组件
+│       ├── app.js
+│       ├── app.json
+│       ├── app.wxss
+│       ├── project.config.json
+│       └── package.json
+├── tests/
+│   ├── clients.test.mjs             # 客户端单元测试
+│   ├── security.test.mjs            # 安全与授权单元测试
+│   ├── mysql.integration.mjs        # 身份及数据库集成测试
+│   ├── e2e.mjs                      # HTTP 全流程验收
+│   ├── domain.mjs                   # 时长、禁报及过期领域验收
+│   └── check-api.mjs                # API 代码检查
+├── scripts/                         # 菜单、状态检查与 seed-demo.mjs
+└── samples/
+    └── images/                      # 演示凭证与礼品图片
 ```
-apps/api        API、领域服务、迁移（prisma/migrations）、种子
-apps/admin      管理后台 / 发布者工作台 / 核销台（同一 SPA，按角色显示）
-apps/miniprogram 微信小程序（学生、核销员）
-tests           tests/e2e.mjs（HTTP 全流程）、tests/domain.mjs（时长/禁报/过期）
-scripts         本机启动与演示数据脚本
-```
+
+对照实验说明位于 `examples/qinghe-standalone/README.md`。三份录屏均位于仓库根目录，分别对应后台操作、小程序操作和对照实验。运行时生成的 `uploads/` 不纳入 Git，因此未列入上述仓库结构。
 
 ## 启动（本机）
 
